@@ -14,7 +14,7 @@ import 'ZergeldeeWorldScreen.dart';
 import 'IneedemScreen.dart';
 import 'UranZognoltScreen.dart';
 import 'movie_detail_page.dart';
-
+import 'QR_unshuulah.dart';
 void main() => runApp(const MovieApp());
 
 class MovieApp extends StatelessWidget {
@@ -85,12 +85,33 @@ class _MovieMainScreenState extends State<MovieMainScreen> {
                   children: [
                     _buildTopIcon(1, Icons.search),
                     const SizedBox(width: 12),
+
                     _buildTopIcon(2, Icons.calendar_month),
                     const SizedBox(width: 12),
+
                     _buildTopIcon(3, Icons.notifications_outlined),
                     const SizedBox(width: 12),
-                    _buildTopIcon(4, Icons.qr_code_scanner),
+
+                    // ✅ FIXED QR ICON (NO HIGHLIGHT, ONLY NAVIGATION)
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const QrLensScreen(),
+                          ),
+                        );
+                      },
+                      child: const Icon(
+                        Icons.qr_code_scanner,
+                        color: Colors.grey, // stays grey!
+                        size: 26,
+                      ),
+                    ),
+
                     const SizedBox(width: 12),
+
+                    // Profile Icon
                     GestureDetector(
                       onTap: () => setState(() => selectedTopIcon = 5),
                       child: Container(
@@ -118,6 +139,7 @@ class _MovieMainScreenState extends State<MovieMainScreen> {
               ),
             ),
           ),
+
 
           // Main content
           Expanded(
@@ -467,7 +489,17 @@ class _MovieMainScreenState extends State<MovieMainScreen> {
   Widget _buildTopIcon(int index, IconData icon) {
     bool isSelected = selectedTopIcon == index;
     return GestureDetector(
-      onTap: () => setState(() => selectedTopIcon = index),
+      onTap: () {
+        setState(() => selectedTopIcon = index);
+        // for QR
+        if (index == 4) {
+          Navigator.push (
+            context,
+            MaterialPageRoute (builder: (context) => QrLensScreen()),
+          );
+        }
+      },
+
       child: Container(
         width: 40,
         height: 40,
