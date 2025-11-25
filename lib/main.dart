@@ -15,6 +15,7 @@ import 'IneedemScreen.dart';
 import 'UranZognoltScreen.dart';
 import 'movie_detail_page.dart';
 import 'QR_unshuulah.dart';
+import 'Medegdel.dart';
 void main() => runApp(const MovieApp());
 
 class MovieApp extends StatelessWidget {
@@ -89,9 +90,24 @@ class _MovieMainScreenState extends State<MovieMainScreen> {
                     _buildTopIcon(2, Icons.calendar_month),
                     const SizedBox(width: 12),
 
-                    _buildTopIcon(3, Icons.notifications_outlined),
-                    const SizedBox(width: 12),
+                    //medegdel
+                    GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const NotificationScreen(),
+                            ),
+                          );
+                        },
+                        child: const Icon(
+                            Icons.notifications_outlined,
+                            color: Colors.grey,
+                            size: 26,
+                        ),
+                    ),
 
+                    const SizedBox(width: 12),
                     // ✅ FIXED QR ICON (NO HIGHLIGHT, ONLY NAVIGATION)
                     GestureDetector(
                       onTap: () {
