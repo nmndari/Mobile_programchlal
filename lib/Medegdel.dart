@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'notfication_detail_screen.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -6,7 +7,7 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF120C12), // Dark background
+      backgroundColor: const Color(0xFF120C12),
       appBar: AppBar(
         backgroundColor: const Color(0xFF120C12),
         elevation: 0,
@@ -16,70 +17,89 @@ class NotificationScreen extends StatelessWidget {
         ),
         title: const Text(
           "МЭДЭГДЭЛ",
-          style: TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: Colors.white),
         ),
         centerTitle: true,
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 16),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          buildNotificationTile(
+            context,
+            title: "Эрх сунгах",
+            date: "2025-11-20",
+            message: "Таны данс амжилттай цэнэглэгдлээ.",
+          ),
+          const SizedBox(height: 12),
 
-            // Notifications list
-            _notificationTile("Эрх сунгах", "2025-11-20"),
-            const SizedBox(height: 12),
+          buildNotificationTile(
+            context,
+            title: "Эрх сунгах",
+            date: "2025-09-20",
+            message: "Таны үйлчилгээний эрх сунгагдлаа.",
+          ),
+          const SizedBox(height: 12),
 
-            _notificationTile("Эрх сунгах", "2025-09-20"),
-            const SizedBox(height: 12),
-
-            _notificationTile("Эрх сунгах", "2025-08-20"),
-          ],
-        ),
+          buildNotificationTile(
+            context,
+            title: "Эрх сунгах",
+            date: "2025-08-20",
+            message: "Таны эрх дуусах дөхөж байна.",
+          ),
+        ],
       ),
     );
   }
 
-  // --- Reusable Component ---
-  Widget _notificationTile(String title, String date) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF3A3A3A),  // Dark grey card color
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          // Yellow icon
-          Icon(Icons.access_time, color: Colors.amber[300], size: 20),
-
-          const SizedBox(width: 12),
-
-          // Title + date
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                date,
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          )
-        ],
+  Widget buildNotificationTile(
+      BuildContext context, {
+        required String title,
+        required String date,
+        required String message,
+      }) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => NotificationDetailScreen(
+              title: title,
+              date: date,
+              message: message,
+            ),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: const Color(0xFF2E2E2E),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.access_time, color: Colors.amber[300], size: 20),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    )),
+                const SizedBox(height: 4),
+                Text(date,
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.7),
+                      fontSize: 12,
+                    )),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
